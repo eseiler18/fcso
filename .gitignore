@@ -1,3 +1,6 @@
+CLAUDE.md
+main.pdf
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -218,3 +221,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Release assets (heavy files, see assets/MANIFEST.md)
+assets/*
+!assets/MANIFEST.md
+
+# Optimization outputs
+outputs/
+
+# Virtual environments (environment/setup.sh) and caches
+.venv-*/
+.cache/
+
+# Cluster job scripts (personal)
+runai_job/
+
+# Personal files
+qr.py
+qr_fcso.*
+
+# Paper reproduction checks and working notes (local only)
+PLAN.md
+scripts/compare_reference.py
+scripts/dev/build_reference.py
+results/
+hf_token
+

@@ -1,0 +1,18 @@
+numpy==2.2.6
+scipy==1.15.3
+scikit-image==0.25.2
+trimesh==4.12.2
+einops==0.8.2
+pyyaml==6.0.3
+huggingface_hub==0.36.2
+diffusers==0.38.0
+transformers==4.48.0
+accelerate==1.13.0
+omegaconf==2.3.0
+opencv-python==4.13.0.92
+pymeshlab==2025.7.post1
+pybind11==3.0.4
+ninja==1.13.0
+tqdm==4.67.3
+torch-fem @ git+https://github.com/clementjambon/torch-fem@7549325050061172718e5fd7250e8e053bb56c0c
+cupy-cuda11x==13.6.0

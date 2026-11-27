@@ -1,0 +1,37 @@
+# Car drag minimization with the 3DShape2VecSet prior and the GraphSAGE pressure surrogate, 10% target.
+seed: 0
+shapes: car_shapenet/instances.json
+
+prior:
+  type: vecset
+  weights: car_shapenet/vecset/vae.pth
+  init_latents: car_shapenet/vecset/init_latents.pt
+  mesh_resolution: 128
+
+objective:
+  type: drag
+  surrogate_weights: car_shapenet/surrogate/gcnn.pth
+  surrogate_specs: car_shapenet/surrogate/specs.json
+  grid_resolution: 128   # marching-cubes resolution of the mesh given to the surrogate
+
+correction:              # Phase 2
+  type: cfg_flow
+  architecture: vecset
+  flow: car_shapenet/vecset/flow.pt
+  t_start: 0.8           # noise level 0.2
+  schedule_steps: 100    # RK4 steps over [0, 1]
+  cfg_scale: 1.0
+
+regularization:
+  type: latent_norm
+  rho: 0.0               # no regularization
+
+optimization:            # Phase 1
+  lr: 1.0e-2
+  steps_per_cycle: 20
+  max_steps: 2000
+  target_reduction: 0.1
+
+evaluation:
+  reference_features: car_shapenet/reference_features
+  render: {elevation: 30.0, distance: 2.1, size: 299, light: base}

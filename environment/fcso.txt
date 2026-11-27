@@ -1,0 +1,10 @@
+numpy<2
+scipy
+scikit-image
+trimesh
+rtree
+einops
+pyyaml
+huggingface_hub
+torch_geometric
+torch_redstone

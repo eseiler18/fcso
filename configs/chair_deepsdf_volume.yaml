@@ -1,0 +1,36 @@
+# Chair volume minimization with the DeepSDF prior.
+seed: 0
+shapes: chair_shapenet/instances.json
+
+prior:
+  type: deepsdf
+  weights: chair_shapenet/deepsdf/decoder.pth
+  init_latents: chair_shapenet/deepsdf/init_latents.pt
+  mesh_resolution: 128
+
+objective:
+  type: volume
+  grid_resolution: 64
+  sharpness: 100.0
+
+correction:              # Phase 2
+  type: cfg_flow
+  architecture: mlp
+  flow: chair_shapenet/deepsdf/flow.pt
+  t_start: 0.9           # noise level 0.1
+  schedule_steps: 100    # RK4 steps over [0, 1]
+  cfg_scale: 1.0
+
+regularization:
+  type: latent_norm
+  rho: 0.0
+
+optimization:            # Phase 1
+  lr: 1.0e-3
+  steps_per_cycle: 30
+  max_steps: 2000
+  target_reduction: 0.7
+
+evaluation:
+  reference_features: chair_shapenet/reference_features
+  render: {elevation: 30.0, distance: 2.1, size: 299, light: base}
